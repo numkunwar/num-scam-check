@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Num Scam Check — Nepal scam message checker | नम ठगी जाँच</title>
+<meta name="claude:search" content="A free scam message checker for Nepal. Paste an SMS, WhatsApp, Facebook or email message and it scores the scam risk, highlights warning signs like OTP requests, fake KYC links, lottery and parcel fees, and suggests what to do. Works in Nepali and English, like a phishing detector.">
+<meta name="description" content="Free Nepali scam detector: paste an SMS, WhatsApp, Facebook or email message and see scam warning signs instantly. Works in Nepali and English. Nothing leaves your phone.">
+<meta property="og:title" content="Num Scam Check — Is this message a scam?">
+<meta property="og:description" content="Paste any SMS, WhatsApp or Facebook message and see the scam warning signs. Free, Nepali & English, private.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--line:#e4e8f1;--txt:#1f2937;--mut:#64748b;--h:#0b1530;--a:#1e40af;--a2:#2563eb;--soft:#eef2fb;
+--ok:#15803d;--okb:#e8f6ee;--warn:#b45309;--warnb:#fff6e6;--bad:#c2410c;--badb:#fff0e8;--scam:#b91c1c;--scamb:#fdecec;--r:16px;
+--sh:0 1px 2px rgba(16,24,40,.04),0 8px 28px -18px rgba(16,24,40,.25)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 Inter,"Noto Sans Devanagari",system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--a2)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(246,248,252,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--h);text-decoration:none;letter-spacing:-.01em}
+.brand .lg{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#1e3a8a,#2563eb);display:grid;place-items:center;color:#fff;font-size:18px;box-shadow:0 6px 16px -8px #1e40af}
+.brand small{display:block;font-weight:500;color:var(--mut);font-size:12px;margin-top:-3px}
+.lang{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;color:var(--mut);cursor:pointer}
+.lang button.on{background:#fff;color:var(--h);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hero{padding:42px 0 18px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--mut)}
+.pill b{color:var(--ok)}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.12;letter-spacing:-.025em;color:var(--h);margin:16px 0 10px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,#1e40af,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);max-width:600px;margin:0 auto;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.input{margin-top:26px;padding:18px}
+textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:inherit;font-size:16px;color:var(--txt);background:#fbfcfe;outline:none;transition:border-color .2s,box-shadow .2s}
+textarea:focus{border-color:var(--a2);box-shadow:0 0 0 4px rgba(37,99,235,.12);background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.btn-p{background:linear-gradient(90deg,#1e40af,#2563eb);color:#fff;box-shadow:0 10px 24px -14px #1e40af}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 14px 28px -14px #1e40af}
+.btn-p:active{transform:none}
+.btn-g{background:var(--soft);color:var(--h);border:1px solid var(--line);padding:10px 14px;font-weight:600;font-size:14px}
+.btn-g:hover{border-color:#c7d2e8}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.priv{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ex{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ex span{font-size:13px;color:var(--mut);margin-right:2px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;color:var(--txt);cursor:pointer;transition:border-color .2s,background .2s}
+.chip:hover{border-color:var(--a2);background:#f5f8ff}
+#result{margin-top:22px;scroll-margin-top:80px}
+.res{padding:22px;display:none}
+.res.show{display:block;animation:rise .5s cubic-bezier(.16,1,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.verdict{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.gauge{position:relative;width:132px;height:132px;flex:0 0 auto}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:800;font-size:34px;color:var(--h);line-height:1}
+.gauge .num small{display:block;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.vt{flex:1;min-width:220px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px}
+.vt h2{margin:10px 0 6px;font-size:24px;line-height:1.25;color:var(--h);letter-spacing:-.01em}
+.vt p{margin:0;color:var(--mut)}
+.lv-low .badge{background:var(--okb);color:var(--ok)}.lv-careful .badge{background:var(--warnb);color:var(--warn)}
+.lv-likely .badge{background:var(--badb);color:var(--bad)}.lv-scam .badge{background:var(--scamb);color:var(--scam)}
+h3{font-size:15px;color:var(--h);margin:24px 0 10px;letter-spacing:.01em}
+.flags{display:grid;gap:10px}
+.flag{display:flex;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fcfdff}
+.flag .ic{font-size:20px;line-height:1.4}
+.flag b{display:block;color:var(--h)}
+.flag p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.flag .w{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.flag .w i{font-style:normal;font-size:12px;background:#fff3e6;color:#9a3412;border-radius:6px;padding:1px 7px}
+.combo{padding:10px 14px;border-radius:12px;background:var(--scamb);color:var(--scam);font-weight:600;font-size:14px;margin-bottom:8px}
+.note{padding:12px 14px;border-radius:12px;background:var(--okb);color:#14532d;font-size:14px}
+.msg{white-space:pre-wrap;word-break:break-word;padding:14px 16px;border-radius:12px;background:#fbfcfe;border:1px dashed var(--line);font-size:15px}
+mark{background:#ffe7c2;color:inherit;border-radius:4px;padding:0 2px}
+mark.lk-bad{background:#fecaca}mark.lk-ok{background:#dcfce7}
+.links{display:grid;gap:8px}
+.lk{border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
+.lk .h{font-weight:700;color:var(--h);word-break:break-all}
+.lk .v{float:right;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px}
+.v-bad{background:var(--scamb);color:var(--scam)}.v-warn{background:var(--warnb);color:var(--warn)}.v-ok{background:var(--okb);color:var(--ok)}.v-unknown{background:var(--soft);color:var(--mut)}
+.lk ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}
+.todo{margin:0;padding-left:20px}
+.todo li{margin:4px 0}
+.report{margin-top:18px;padding:16px;border-radius:14px;background:linear-gradient(135deg,#eff4ff,#f7f9ff);border:1px solid #dbe5ff;font-size:14px}
+.report b{color:var(--h)}
+.report .nums{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.report .nums a{background:#fff;border:1px solid #dbe5ff;border-radius:10px;padding:6px 10px;text-decoration:none;color:var(--a);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.disc{font-size:12.5px;color:var(--mut);margin-top:14px}
+section.learn{margin:40px 0 10px}
+section.learn h2{font-size:26px;color:var(--h);letter-spacing:-.015em;margin:0 0 6px}
+section.learn>p{color:var(--mut);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.lc{padding:16px}
+.lc .e{font-size:22px}
+.lc b{display:block;color:var(--h);margin:6px 0 4px}
+.lc p{margin:0;font-size:14px;color:var(--mut)}
+.rules{padding:18px 20px;margin-top:14px}
+.rules ol{margin:6px 0 0;padding-left:20px}
+footer{padding:34px 0 46px;text-align:center;color:var(--mut);font-size:14px}
+footer a{color:var(--h);font-weight:600;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#0b1530;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:560px){.hero{padding-top:28px}.input,.res{padding:14px}.gauge{width:110px;height:110px}.gauge svg{width:110px;height:110px}.vt h2{font-size:20px}.btn-p{width:100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><span class="lg">🛡️</span><span>Num Scam Check<small data-np="नम ठगी जाँच" data-en="Nepal scam message checker">नम ठगी जाँच</small></span></a>
+  <div class="lang" role="group" aria-label="Language"><button id="l-np" class="on">नेपाली</button><button id="l-en">English</button></div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="pill">🔒 <span data-np="तपाईंको सन्देश <b>तपाईंकै फोनमा</b> जाँचिन्छ" data-en="Checked <b>on your own device</b>, nothing is uploaded"></span></span>
+    <h1 data-np="यो सन्देश <em>ठगी</em> हो कि होइन?" data-en="Is this message a <em>scam</em>?"></h1>
+    <p class="sub" data-np="SMS, WhatsApp, Facebook वा इमेलमा आएको शंकास्पद सन्देश यहाँ टाँस्नुहोस्। ठगीका संकेतहरू तुरुन्त देखाइन्छ। नेपाली र English दुवैमा।" data-en="Paste a suspicious SMS, WhatsApp, Facebook or email message. You'll see the scam warning signs instantly, in Nepali and English."></p>
+  </section>
+
+  <div class="card input">
+    <label for="msg" class="priv" style="margin-bottom:8px" data-np="सन्देश टाँस्नुहोस्" data-en="Paste the message"></label>
+    <textarea id="msg" spellcheck="false"></textarea>
+    <div class="row">
+      <div class="tools">
+        <button class="btn btn-g" id="paste" type="button">📋 <span data-np="टाँस्नुहोस्" data-en="Paste"></span></button>
+        <button class="btn btn-g" id="clear" type="button">✕ <span data-np="मेटाउनुहोस्" data-en="Clear"></span></button>
+      </div>
+      <button class="btn btn-p" id="check" type="button">🔍 <span data-np="सन्देश जाँच्नुहोस्" data-en="Check message"></span></button>
+    </div>
+    <div class="ex"><span data-np="उदाहरण हेर्नुहोस्:" data-en="Try an example:"></span><span id="examples" style="display:contents"></span></div>
+  </div>
+
+  <div id="result"><div class="card res" id="res"></div></div>
+
+  <section class="learn">
+    <h2 data-np="नेपालमा धेरै हुने ठगीहरू" data-en="Common scams in Nepal"></h2>
+    <p data-np="यी तरिका चिन्नुभयो भने आधा सुरक्षा भइसक्यो।" data-en="Knowing these tricks is half of staying safe."></p>
+    <div class="grid" id="learn"></div>
+    <div class="card rules">
+      <b data-np="५ सुनौला नियम" data-en="5 golden rules"></b>
+      <ol id="golden"></ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div data-np="Num Kunwar द्वारा निर्मित · <a href='https://num.com.np/'>num.com.np</a> · सबै जाँच तपाईंको ब्राउजरमै हुन्छ" data-en="Made by Num Kunwar · <a href='https://num.com.np/'>num.com.np</a> · All checks run in your browser"></div>
+  <div style="margin-top:6px" data-np="यो उपकरणले संकेत देखाउँछ, पूर्ण ग्यारेन्टी दिँदैन। शंका लागे आधिकारिक नम्बरमा आफैं सम्पर्क गर्नुहोस्।" data-en="This tool shows warning signs; it cannot guarantee a message is safe. When in doubt, contact the organisation on its official number yourself."></div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/*ENGINE*/
+</script>
+<script>
+(function(){
+var lang='np';
+try{var s=localStorage.getItem('nsc-lang');if(s==='en'||s==='np')lang=s;}catch(e){}
+function T(o){return o?(o[lang]||o.en||''):'';}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var $=function(id){return document.getElementById(id);};
+
+var EXAMPLES=[
+ {k:{np:'eSewa KYC',en:'eSewa KYC'},t:'Dear eSewa user, your wallet will be blocked within 24 hours due to incomplete KYC. Update now: http://esewa-np-kyc.xyz/login'},
+ {k:{np:'चिठ्ठा',en:'Lottery'},t:'बधाई छ! तपाईंले Ncell लक्की ड्रमा iPhone 16 जित्नुभयो। उपहार पाउन रु. २,५०० डेलिभरी शुल्क तुरुन्त eSewa मा पठाउनुहोस्।'},
+ {k:{np:'विदेश रोजगार',en:'Foreign job'},t:'Korea work visa 100% guaranteed! Salary 2.5 lakh per month. Registration fee Rs 50,000 only. WhatsApp me +92 301 2345678'},
+ {k:{np:'पार्सल',en:'Parcel'},t:'Your DHL parcel is held at customs. Pay customs duty of Rs 3,200 today to release it: bit.ly/3xYz12'},
+ {k:{np:'OTP माग',en:'OTP request'},t:'Hi, I sent a 6 digit code to your number by mistake. Please send me the OTP urgently, it is very important.'},
+ {k:{np:'सामान्य बैंक सन्देश',en:'Normal bank alert'},t:'Your OTP for login is 482910. Do not share this code with anyone. - Your Bank'}
+];
+var LEARN=[
+ {e:'🔐',t:{np:'OTP/कोड ठगी',en:'OTP / code scams'},d:{np:'"गल्तीले कोड पठाएँ, फर्काइदिनुस्" वा "बैंकबाट बोल्दैछु" भनेर OTP माग्छन्। OTP दिएमा खाता खाली हुन्छ।',en:"'I sent you a code by mistake' or 'calling from your bank', then they ask for the OTP. Sharing it empties your account."}},
+ {e:'🪪',t:{np:'नक्कली KYC/लगइन लिंक',en:'Fake KYC / login links'},d:{np:'eSewa, Khalti, ConnectIPS वा बैंकको नाममा "खाता बन्द हुन्छ, KYC अपडेट गर्नुहोस्" भन्दै नक्कली वेबसाइट पठाउँछन्।',en:"Messages pretending to be eSewa, Khalti, ConnectIPS or a bank say 'update KYC or your account closes' and link to a fake site."}},
+ {e:'🎁',t:{np:'चिठ्ठा र उपहार',en:'Lottery & gifts'},d:{np:'"Ncell/NTC लक्की ड्रमा जित्नुभयो" भनेर डेलिभरी वा कर शुल्क माग्छन्।',en:"'You won the Ncell/NTC lucky draw', then they ask for a delivery or tax fee."}},
+ {e:'📦',t:{np:'पार्सल र भन्सार',en:'Parcel & customs'},d:{np:'"विदेशबाट उपहार आएको छ, भन्सार शुल्क तिर्नुहोस्" भन्छन्। पार्सल कहिल्यै आउँदैन।',en:"'A gift from abroad is stuck at customs, pay the duty'. The parcel never arrives."}},
+ {e:'💼',t:{np:'जागिर र विदेश रोजगार',en:'Jobs & foreign employment'},d:{np:'घरबाटै काम, दैनिक कमाई वा "१००% भिसा" भनेर दर्ता शुल्क लिन्छन्। इजाजतप्राप्त एजेन्सी र श्रम स्वीकृति जाँच्नुहोस्।',en:"Work-from-home, daily earnings or '100% visa' offers that charge a registration fee. Check the agency licence and labour permit."}},
+ {e:'📈',t:{np:'लगानी र क्रिप्टो',en:'Investment & crypto'},d:{np:'Telegram/WhatsApp ग्रुपमा "दैनिक नाफा", "पैसा दोब्बर" भनेर सुरुमा सानो नाफा दिन्छन्, पछि सबै लैजान्छन्।',en:"Telegram/WhatsApp groups promise 'daily profit' or 'double money', pay small amounts first, then take everything."}},
+ {e:'🆘',t:{np:'साथी/आफन्त बनेर',en:'Pretending to be a friend'},d:{np:'ह्याक भएको Facebook वा नयाँ नम्बरबाट "आपत पर्यो, पैसा पठाऊ" भन्छन्।',en:"From a hacked Facebook or a new number: 'emergency, please send money'."}},
+ {e:'👮',t:{np:'प्रहरी/अदालतको नाम',en:'Fake police or court'},d:{np:'"तपाईंमाथि मुद्दा छ, जरिवाना तिर्नुहोस्" भन्ने नक्कली इमेल/कल। प्रहरीले यसरी पैसा माग्दैन।',en:"Fake emails or calls saying 'a case is filed, pay a fine'. Police never ask for money like this."}}
+];
+var GOLDEN=[
+ {np:'OTP, PIN, पासवर्ड कसैलाई नदिनुहोस्, "बैंकबाट" भने पनि।',en:"Never share your OTP, PIN or password, even with someone saying they're 'from the bank'."},
+ {np:'सन्देशको लिंकबाट लगइन नगर्नुहोस्; आधिकारिक एप आफैं खोल्नुहोस्।',en:'Never log in from a link in a message; open the official app yourself.'},
+ {np:'इनाम, जागिर वा पार्सल पाउन पहिले पैसा तिर्नु पर्दैन।',en:"You never need to pay first to receive a prize, job or parcel."},
+ {np:'हतार गराउने सन्देशमा झन् बढी शंका गर्नुहोस्; एकछिन रोकिनुहोस्।',en:'The more a message rushes you, the more suspicious you should be. Pause.'},
+ {np:'शंका लागे आधिकारिक नम्बरमा आफैं फोन गरेर पक्का गर्नुहोस्।',en:"When in doubt, call the organisation's official number yourself."}
+];
+var LEVELS={
+ low:{c:'#15803d',b:{np:'कम जोखिम',en:'Low risk'},h:{np:'ठगीका स्पष्ट संकेत भेटिएनन्',en:'No clear scam signs found'},p:{np:'तैपनि अज्ञात व्यक्तिलाई पैसा, OTP वा व्यक्तिगत विवरण नदिनुहोस्।',en:"Still, don't send money, OTPs or personal details to people you don't know."}},
+ careful:{c:'#b45309',b:{np:'सावधान',en:'Be careful'},h:{np:'केही शंकास्पद संकेत छन्',en:'Some warning signs'},p:{np:'आधिकारिक माध्यमबाट पक्का नगरी कुनै कदम नचाल्नुहोस्।',en:"Don't act until you've checked through an official channel."}},
+ likely:{c:'#c2410c',b:{np:'ठगी हुन सक्छ',en:'Likely scam'},h:{np:'यो ठगी हुने सम्भावना धेरै छ',en:'This is probably a scam'},p:{np:'लिंक नखोल्नुहोस्, जवाफ नदिनुहोस्, पैसा वा कोड नपठाउनुहोस्।',en:"Don't open links, don't reply, don't send money or codes."}},
+ scam:{c:'#b91c1c',b:{np:'ठगी',en:'Scam'},h:{np:'यो लगभग पक्कै ठगी हो',en:'This is almost certainly a scam'},p:{np:'जवाफ नदिनुहोस्। नम्बर ब्लक र रिपोर्ट गर्नुहोस्। पैसा पठाइसक्नुभएको छ भने तुरुन्त बैंक/वालेट र प्रहरीलाई खबर गर्नुहोस्।',en:"Don't reply. Block and report the sender. If you already paid, contact your bank or wallet and the police immediately."}}
+};
+var REPORT={np:'नेपाल प्रहरी साइबर ब्यूरोमा उजुरी',en:'Report to Nepal Police Cyber Bureau'};
+
+var last=null;
+function applyLang(){
+  document.documentElement.lang=lang==='np'?'ne':'en';
+  $('l-np').classList.toggle('on',lang==='np');$('l-en').classList.toggle('on',lang==='en');
+  [].forEach.call(document.querySelectorAll('[data-np]'),function(el){el.innerHTML=el.getAttribute('data-'+lang);});
+  $('msg').placeholder=lang==='np'?'उदाहरण: "बधाई छ! तपाईंले चिठ्ठा जित्नुभयो..." यहाँ टाँस्नुहोस्':'Example: "Congratulations! You won the lucky draw..." paste here';
+  $('examples').innerHTML=EXAMPLES.map(function(x,i){return '<button class="chip" data-i="'+i+'">'+esc(T(x.k))+'</button>';}).join('');
+  $('learn').innerHTML=LEARN.map(function(x){return '<div class="card lc"><div class="e">'+x.e+'</div><b>'+esc(T(x.t))+'</b><p>'+esc(T(x.d))+'</p></div>';}).join('');
+  $('golden').innerHTML=GOLDEN.map(function(x){return '<li>'+esc(T(x))+'</li>';}).join('');
+  if(last)render(last,false);
+}
+function highlight(r){
+  var t=r.text,out='',pos=0;
+  var ms=r.matches.filter(function(m){return m.e>m.s;}).sort(function(a,b){return a.s-b.s||b.e-a.e;});
+  ms.forEach(function(m){if(m.s<pos)return;out+=esc(t.slice(pos,m.s));var cls=m.link==='bad'||m.link==='warn'?' class="lk-bad"':(m.link==='ok'?' class="lk-ok"':'');out+='<mark'+cls+'>'+esc(t.slice(m.s,m.e))+'</mark>';pos=m.e;});
+  return out+esc(t.slice(pos));
+}
+function todo(r){
+  var L=[],ids={};r.flags.forEach(function(f){ids[f.id]=1;});
+  if(r.level==='low'){L.push({np:'सन्देश पठाउने व्यक्ति/संस्था चिनेको हो भने मात्र विश्वास गर्नुहोस्।',en:'Only trust it if you know the sender.'});}
+  if(r.links.some(function(l){return l.verdict!=='ok';}))L.push({np:'लिंक नखोल्नुहोस्। आवश्यक परे आधिकारिक एप वा वेबसाइट आफैं टाइप गरेर खोल्नुहोस्।',en:"Don't open the link. If needed, open the official app or type the website yourself."});
+  if(ids.otp)L.push({np:'OTP, PIN वा पासवर्ड कसैलाई नभन्नुहोस्।',en:'Never tell anyone your OTP, PIN or password.'});
+  if(ids.money||ids.prize||ids.parcel||ids.job)L.push({np:'कुनै पनि शुल्क वा अग्रिम पैसा नपठाउनुहोस्।',en:"Don't send any fee or advance payment."});
+  if(ids.kyc)L.push({np:'eSewa, Khalti वा बैंकको आधिकारिक एप आफैं खोलेर सूचना जाँच्नुहोस्, वा आधिकारिक हेल्पलाइनमा फोन गर्नुहोस्।',en:'Open the official eSewa, Khalti or bank app yourself, or call their official helpline.'});
+  if(ids.friend)L.push({np:'त्यो साथी/आफन्तलाई पुरानै नम्बरमा फोन गरेर पक्का गर्नुहोस्।',en:'Call your friend or relative on their old number to check.'});
+  if(ids.remote)L.push({np:'कुनै एप इन्स्टल नगर्नुहोस्, स्क्रिन सेयर नगर्नुहोस्।',en:"Don't install any app or share your screen."});
+  if(ids.sextortion)L.push({np:'पैसा नपठाउनुहोस्, कुराकानीको स्क्रिनसट राख्नुहोस् र तुरुन्त प्रहरीलाई खबर गर्नुहोस्।',en:"Don't pay. Screenshot the chat and report to police right away."});
+  if(r.level==='likely'||r.level==='scam')L.push({np:'नम्बर/खाता ब्लक गर्नुहोस् र साथीभाइलाई पनि सचेत गराउनुहोस्।',en:'Block the number or account and warn your friends and family.'});
+  return L;
+}
+function render(r,scroll){
+  var box=$('res');
+  if(r.level==='empty'){box.classList.remove('show');return;}
+  var lv=LEVELS[r.level],C=2*Math.PI*54,off=C*(1-r.score/100);
+  var h='<div class="verdict lv-'+r.level+'"><div class="gauge"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="54" fill="none" stroke="#eef2f7" stroke-width="12"/><circle id="arc" cx="66" cy="66" r="54" fill="none" stroke="'+lv.c+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+C.toFixed(1)+'" style="transition:stroke-dashoffset 1s cubic-bezier(.16,1,.3,1)"/></svg><div class="num"><div><span id="sc">0</span><small>'+(lang==='np'?'जोखिम':'risk')+'</small></div></div></div>';
+  h+='<div class="vt"><span class="badge">'+esc(T(lv.b))+'</span><h2>'+esc(T(lv.h))+'</h2><p>'+esc(T(lv.p))+'</p></div></div>';
+  if(r.combos&&r.combos.length){h+='<h3>'+(lang==='np'?'⚠️ सबैभन्दा ठूलो खतरा':'⚠️ Biggest red flag')+'</h3>'+r.combos.map(function(c){return '<div class="combo">'+esc(T(c))+'</div>';}).join('');}
+  if(r.note)h+='<h3>'+(lang==='np'?'टिप्पणी':'Note')+'</h3><div class="note">'+esc(T(r.note))+'</div>';
+  if(r.flags.length){h+='<h3>'+(lang==='np'?'भेटिएका संकेतहरू ('+r.flags.length+')':'Warning signs found ('+r.flags.length+')')+'</h3><div class="flags">'+r.flags.map(function(f){return '<div class="flag"><div class="ic">'+f.icon+'</div><div><b>'+esc(T(f.title))+'</b><p>'+esc(T(f.detail))+'</p>'+(f.words&&f.words.length?'<div class="w">'+f.words.map(function(w){return '<i>'+esc(w)+'</i>';}).join('')+'</div>':'')+'</div></div>';}).join('')+'</div>';}
+  if(r.links.length){var VL={bad:{np:'खतरनाक',en:'Dangerous'},warn:{np:'शंकास्पद',en:'Suspicious'},ok:{np:'आधिकारिक',en:'Official'},unknown:{np:'अज्ञात',en:'Unknown'}};
+    h+='<h3>'+(lang==='np'?'लिंक जाँच':'Link check')+'</h3><div class="links">'+r.links.map(function(l){return '<div class="lk"><span class="v v-'+l.verdict+'">'+esc(T(VL[l.verdict]))+'</span><div class="h">'+esc(l.host)+'</div><ul>'+l.notes.map(function(n){return '<li>'+esc(T(n))+'</li>';}).join('')+'</ul></div>';}).join('')+'</div>';}
+  h+='<h3>'+(lang==='np'?'तपाईंको सन्देश (शंकास्पद भाग रङ्गिएको)':'Your message (suspicious parts highlighted)')+'</h3><div class="msg">'+highlight(r)+'</div>';
+  h+='<h3>'+(lang==='np'?'अब के गर्ने?':'What should you do?')+'</h3><ul class="todo">'+todo(r).map(function(x){return '<li>'+esc(T(x))+'</li>';}).join('')+'</ul>';
+  if(r.level!=='low'){h+='<div class="report"><b>'+esc(T(REPORT))+'</b><div>'+(lang==='np'?'ठगिनुभयो वा शंका छ भने:':'If you were cheated or are unsure:')+'</div><div class="nums"><a href="tel:100">☎ 100</a><a href="tel:16600141516">'+(lang==='np'?'निःशुल्क':'Toll-free')+' 16600141516</a><a href="tel:9851286770">📱 9851286770</a><a href="mailto:cyberbureau@nepalpolice.gov.np">✉ cyberbureau@nepalpolice.gov.np</a><a href="https://cyberbureau.nepalpolice.gov.np/report-cyber-crime/" target="_blank" rel="noopener">🌐 '+(lang==='np'?'अनलाइन उजुरी':'Online complaint')+'</a></div></div>';}
+  h+='<div class="acts"><button class="btn btn-g" id="copy">📄 '+(lang==='np'?'नतिजा कपी गर्नुहोस्':'Copy result')+'</button><a class="btn btn-g" id="wa" target="_blank" rel="noopener">💬 '+(lang==='np'?'WhatsApp मा सेयर':'Share on WhatsApp')+'</a><button class="btn btn-g" id="again">↺ '+(lang==='np'?'अर्को सन्देश':'Check another')+'</button></div>';
+  h+='<p class="disc">'+(lang==='np'?'यो उपकरणले नियम-आधारित संकेत देखाउँछ। "कम जोखिम" भन्नुको अर्थ पक्का सुरक्षित भन्ने होइन।':'This tool uses rule-based warning signs. "Low risk" does not mean a message is guaranteed safe.')+'</p>';
+  box.innerHTML=h;box.classList.add('show');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){var a=$('arc');if(a)a.style.strokeDashoffset=off.toFixed(1);});});
+  var n=0,el=$('sc'),t0=performance.now();(function step(t){var k=Math.min(1,(t-t0)/900);k=1-Math.pow(1-k,3);el.textContent=Math.round(r.score*k);if(k<1)requestAnimationFrame(step);})(t0);
+  var summary=(lang==='np'?'Num Scam Check नतिजा: ':'Num Scam Check result: ')+T(lv.b)+' ('+r.score+'/100)\n'+r.flags.map(function(f){return '• '+T(f.title);}).join('\n')+'\n\n'+(lang==='np'?'तपाईं पनि जाँच्नुहोस्: ':'Check your messages: ')+location.href.split('#')[0];
+  $('copy').onclick=function(){copyText(summary);};
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(summary);
+  $('again').onclick=function(){$('msg').value='';box.classList.remove('show');last=null;$('msg').focus();window.scrollTo({top:0,behavior:'smooth'});};
+  if(scroll)setTimeout(function(){$('result').scrollIntoView({behavior:'smooth',block:'start'});},60);
+}
+function toast(s){var t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on');},1800);}
+function copyText(s){var done=function(){toast(lang==='np'?'कपी भयो ✓':'Copied ✓');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(done,function(){fallback();});}else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}}
+function run(){var v=$('msg').value;if(!v.trim()){$('msg').focus();toast(lang==='np'?'पहिले सन्देश टाँस्नुहोस्':'Paste a message first');return;}last=NumScan.analyze(v);render(last,true);}
+$('check').onclick=run;
+$('msg').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))run();});
+$('clear').onclick=function(){$('msg').value='';$('res').classList.remove('show');last=null;$('msg').focus();};
+$('paste').onclick=function(){if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(function(t){$('msg').value=t;if(t.trim())run();},function(){$('msg').focus();toast(lang==='np'?'Ctrl+V / लामो थिचेर टाँस्नुहोस्':'Press Ctrl+V or long-press to paste');});}else{$('msg').focus();}};
+$('examples').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;$('msg').value=EXAMPLES[+b.getAttribute('data-i')].t;run();});
+$('l-np').onclick=function(){lang='np';try{localStorage.setItem('nsc-lang','np');}catch(e){}applyLang();};
+$('l-en').onclick=function(){lang='en';try{localStorage.setItem('nsc-lang','en');}catch(e){}applyLang();};
+applyLang();
+})();
+</script>
+</body>
+</html>
